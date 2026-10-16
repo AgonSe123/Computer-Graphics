@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 2 - Vector Laboratory</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #111; font-family: sans-serif; }
+    #panel {
+      position: absolute; top: 10px; left: 10px; width: 300px; max-height: calc(100vh - 20px);
+      overflow-y: auto; background: rgba(20, 20, 35, 0.9); color: #eee; padding: 12px;
+      border-radius: 8px; font-size: 13px;
+    }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    h3 { margin: 12px 0 6px; font-size: 14px; border-bottom: 1px solid #444; padding-bottom: 3px; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 3px 0; }
+    input[type=range] { width: 160px; }
+    .out { font-family: monospace; font-size: 12px; white-space: pre; line-height: 1.5; }
+    .a { color: #ff5555; } .b { color: #55aaff; } .sum { color: #ffdd33; }
+    .diff { color: #cc66ff; } .cross { color: #33ff88; } .proj { color: #ff9933; }
+    .hint { color: #aaa; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h2>Lab 2 - Vector Laboratory</h2>
+
+    <h3>Minimum level - vector operations</h3>
+    <div id="minOut" class="out"></div>
+
+    <h3>Standard level - edit the vectors</h3>
+    <div class="a">Vector A</div>
+    <label>x <input id="ax" type="range" min="-5" max="5" step="0.1" value="3"></label>
+    <label>y <input id="ay" type="range" min="-5" max="5" step="0.1" value="1"></label>
+    <label>z <input id="az" type="range" min="-5" max="5" step="0.1" value="0"></label>
+    <div class="b">Vector B</div>
+    <label>x <input id="bx" type="range" min="-5" max="5" step="0.1" value="1"></label>
+    <label>y <input id="by" type="range" min="-5" max="5" step="0.1" value="3"></label>
+    <label>z <input id="bz" type="range" min="-5" max="5" step="0.1" value="1"></label>
+    <label><span><input id="showSum" type="checkbox" checked> <span class="sum">A + B</span> (parallelogram)</span></label>
+    <label><span><input id="showDiff" type="checkbox"> <span class="diff">A - B</span></span></label>
+    <label><span><input id="showCross" type="checkbox" checked> <span class="cross">A x B</span></span></label>
+    <label><span><input id="showProj" type="checkbox" checked> <span class="proj">projection of A on B</span></span></label>
+    <div id="stdOut" class="out"></div>
+
+    <h3>Challenge level - seeker and field of view</h3>
+    <div class="hint">The green cone chases the orange target using a normalized direction vector.
+      The dot product decides whether the target is inside its 60 degree field of view.</div>
+    <label><span><input id="runChallenge" type="checkbox" checked> run challenge</span></label>
+    <div id="chOut" class="out"></div>
+
+    <h3>Ray-Plane intersection (mandatory)</h3>
+    <div class="hint">Click anywhere in the scene. A ray is cast from the camera and intersected with the plane
+      using t = (d - n·O) / (n·D), then P = O + tD.</div>
+    <label>plane tilt X <input id="tiltX" type="range" min="-60" max="60" step="1" value="0"></label>
+    <label>plane tilt Z <input id="tiltZ" type="range" min="-60" max="60" step="1" value="0"></label>
+    <label>plane height <input id="planeH" type="range" min="-4" max="2" step="0.1" value="-2"></label>
+    <div id="rayOut" class="out">Click in the scene...</div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
