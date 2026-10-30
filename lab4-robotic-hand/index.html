@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 4 - Robotic Hand</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #111; font-family: sans-serif; }
+    #panel {
+      position: absolute; top: 10px; left: 10px; width: 260px; background: rgba(20, 20, 35, 0.9);
+      color: #eee; padding: 12px; border-radius: 8px; font-size: 13px;
+      max-height: calc(100vh - 20px); overflow-y: auto;
+    }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    h3 { margin: 10px 0 4px; font-size: 13px; border-bottom: 1px solid #444; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 3px 0; }
+    input[type=range] { width: 140px; }
+    button { margin: 4px 4px 0 0; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h2>Lab 4 - Robotic Hand</h2>
+    <h3>Arm</h3>
+    <label>base turn <input id="base" type="range" min="-180" max="180" value="0"></label>
+    <label>shoulder <input id="shoulder" type="range" min="-60" max="60" value="0"></label>
+    <label>elbow <input id="elbow" type="range" min="0" max="120" value="20"></label>
+    <label>wrist bend <input id="wrist" type="range" min="-60" max="60" value="0"></label>
+    <label>wrist twist <input id="twist" type="range" min="-90" max="90" value="0"></label>
+    <h3>Fingers (0 = open, 100 = closed)</h3>
+    <label>thumb <input id="thumb" type="range" min="0" max="100" value="0"></label>
+    <label>index <input id="index" type="range" min="0" max="100" value="0"></label>
+    <label>middle <input id="middle" type="range" min="0" max="100" value="0"></label>
+    <label>ring <input id="ring" type="range" min="0" max="100" value="0"></label>
+    <label>pinky <input id="pinky" type="range" min="0" max="100" value="0"></label>
+    <label>whole fist <input id="fist" type="range" min="0" max="100" value="0"></label>
+    <h3>Gestures</h3>
+    <button data-g="open">Open</button>
+    <button data-g="fist">Fist</button>
+    <button data-g="point">Point</button>
+    <button data-g="peace">Peace</button>
+    <button data-g="thumbsUp">Thumbs up</button>
+    <button id="wave">Wave (toggle)</button>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
