@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 5 - Shapes from BufferGeometry</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #111; font-family: sans-serif; }
+    #panel {
+      position: absolute; top: 10px; left: 10px; width: 250px; background: rgba(20, 20, 35, 0.9);
+      color: #eee; padding: 12px; border-radius: 8px; font-size: 13px;
+    }
+    h2 { margin: 0 0 8px; font-size: 16px; }
+    label { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; }
+    input[type=range] { width: 120px; }
+    #stats { font-family: monospace; font-size: 12px; white-space: pre; margin-top: 8px; color: #9cf; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h2>Lab 5 - BufferGeometry</h2>
+    <label>vase segments <input id="segments" type="range" min="3" max="64" value="32"></label>
+    <label>crystal sides <input id="sides" type="range" min="3" max="12" value="6"></label>
+    <label><span><input id="wire" type="checkbox"> wireframe</span></label>
+    <label><span><input id="points" type="checkbox"> show vertices</span></label>
+    <label><span><input id="spin" type="checkbox" checked> spin</span></label>
+    <div id="stats"></div>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
