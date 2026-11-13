@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 7 - Picking with Raycaster and dragging objects</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #111; font-family: sans-serif; }
+    #info {
+      position: absolute; top: 10px; left: 10px; color: #eee; font-size: 13px;
+      background: rgba(20, 20, 35, 0.85); padding: 10px; border-radius: 8px; line-height: 1.5;
+    }
+    #out { font-family: monospace; font-size: 12px; white-space: pre; color: #9cf; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Lab 7 - Raycaster picking &amp; dragging</b><br />
+    Click an object to select it, drag it to move it over the floor.<br />
+    Drag on empty space to orbit the camera.
+    <div id="out">pointer NDC: -</div>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
