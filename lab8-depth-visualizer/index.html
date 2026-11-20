@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 8 - Depth visualizer</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }
+    #info {
+      position: absolute; bottom: 10px; left: 10px; color: #eee; font-size: 13px; max-width: 460px;
+      background: rgba(20, 20, 35, 0.88); padding: 10px; border-radius: 8px; line-height: 1.45;
+    }
+    #out { font-family: monospace; font-size: 12px; white-space: pre; color: #9cf; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Lab 8 - Depth visualizer</b><br />
+    Use the panel: switch the depth view, press <i>Provoke z-fighting</i> and orbit around the two
+    overlapping planes, then press <i>Fix z-fighting</i> or turn on the logarithmic depth buffer.
+    <div id="out"></div>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
