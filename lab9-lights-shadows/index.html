@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 9 - Lights, shadows and shading</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }
+    #info {
+      position: absolute; bottom: 10px; left: 10px; color: #eee; font-size: 13px; max-width: 460px;
+      background: rgba(20, 20, 35, 0.88); padding: 10px; border-radius: 8px; line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <b>Lab 9 - Lights, shadows and shading algorithms</b><br />
+    Drag to orbit the camera. Use the panel (the "studio") to move the lights and change their
+    intensity, tune <i>shadow.bias</i> until the shadow acne disappears, and change the spotlight's cone angle.
+    The three spheres at the back compare flat shading, Lambert (Gouraud-like, per-vertex) and Phong (Blinn-Phong, per-pixel).
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

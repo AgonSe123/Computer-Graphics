@@ -17,3 +17,4 @@ Then open e.g. `http://localhost:3000/lab1-rotating-cube/`.
 | 5 | `lab5-buffergeometry` | Vase and crystal built by hand from vertices and indices |
 | 7 | `lab7-raycaster-picking` | Picking with Raycaster (NDC pointer, intersectObjects), emissive selection highlight, dragging on a THREE.Plane, OrbitControls conflict fix, lil-gui panel |
 | 8 | `lab8-depth-visualizer` | MeshDepthMaterial depth view, provoking and fixing z-fighting, live near/far sliders, logarithmicDepthBuffer (see `NOTES.md`) |
+| 9 | `lab9-lights-shadows` | Studio scene (plane, sphere, cube, torus) with Ambient/Directional/Point lights and a lil-gui panel, shadow maps with adjustable `shadow.bias`, flat vs Lambert (Gouraud) vs Phong (Blinn-Phong) shading, SpotLight with adjustable cone and CameraHelper |
