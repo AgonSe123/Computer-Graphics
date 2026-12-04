@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab 10 - Color management, HDR and HSV</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #000; font-family: sans-serif; }
+    #views { display: flex; width: 100vw; height: 100vh; }
+    #views canvas { display: block; }
+    #divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff; opacity: 0.6; pointer-events: none; }
+    .label {
+      position: absolute; top: 10px; color: #fff; font-size: 13px; font-family: monospace;
+      background: rgba(0, 0, 0, 0.65); padding: 6px 8px; border-radius: 6px; pointer-events: none;
+    }
+    #labelL { left: 10px; }
+    #labelR { left: calc(50% + 10px); }
+    #info {
+      position: absolute; bottom: 10px; left: 10px; color: #eee; font-size: 13px; max-width: 460px;
+      background: rgba(20, 20, 35, 0.88); padding: 10px; border-radius: 8px; line-height: 1.45;
+    }
+    #out { font-family: monospace; font-size: 12px; white-space: pre; color: #9cf; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <div id="views"></div>
+  <div id="divider"></div>
+  <div class="label" id="labelL"></div>
+  <div class="label" id="labelR"></div>
+  <div id="info">
+    <b>Lab 10 - Color management, HDR and HSV</b><br />
+    The screen is split into two renders of the same scene and camera (drag to orbit).
+    Each side has its own output color space and tone mapping in the panel; use the presets to compare.
+    The probe reads the pixel in the overlap of the two lights on each side.
+    <div id="out"></div>
+  </div>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
